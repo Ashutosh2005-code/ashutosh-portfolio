@@ -28,13 +28,36 @@ const skills = [
 
 const projects = [
   {
-    title: "E-commerce Website",
-    status: "Web Project",
+    title: "E-Commerce Website",
+    status: "Live Project",
     category: "Frontend",
-    description: "A React-based e-commerce website with a modern shopping interface.",
-    technologies: ["React", "JavaScript", "CSS"],
-    repoUrl: "",
-    liveUrl: "",
+    thumbnail: "ecommerce",
+    description: "Developed a React-based E-Commerce web application using component-based frontend development. The project demonstrates reusable components, structured page layouts, user-friendly interfaces, and practical frontend development skills.",
+    features: [
+      "React-based component architecture",
+      "User-friendly shopping interface",
+      "Structured, reusable UI components",
+      "Responsive frontend design",
+    ],
+    technologies: ["React.js"],
+    repoUrl: "https://github.com/Ashutosh2005-code/E-commerce-web-site",
+    liveUrl: "https://e-commerce-web-site1.vercel.app/",
+  },
+  {
+    title: "Personal Portfolio Website",
+    status: "Live Project",
+    category: "Portfolio",
+    thumbnail: "portfolio",
+    description: "Designed and developed a responsive personal portfolio to showcase technical skills, projects, education, and professional profile. Includes interactive navigation, animated UI elements, and dynamic project filtering and search.",
+    features: [
+      "Responsive personal portfolio design",
+      "Interactive navigation and animations",
+      "Dynamic project filtering and search",
+      "Dedicated skills, education, experience, resume, and contact sections",
+    ],
+    technologies: ["HTML5", "CSS3", "JavaScript"],
+    repoUrl: "https://github.com/Ashutosh2005-code/ashutosh-portfolio",
+    liveUrl: "https://ashutosh2005-code.github.io/ashutosh-portfolio/",
   },
 ];
 const categories = ["All", ...new Set(projects.map((project) => project.category))];
@@ -80,25 +103,46 @@ filtersRoot.innerHTML = categories.map((category, index) => `
 
 function projectCard(project) {
   const statusClass = project.status === "In Development" ? " in-development" : "";
-  const repositoryAction = project.repoUrl
-    ? `<a class="project-link" href="${htmlEscape(project.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub repo <span class="external-arrow" aria-hidden="true">↗</span></a>`
-    : `<a class="project-link pending" href="${htmlEscape(profile.github)}" target="_blank" rel="noopener noreferrer" data-pending-repo="${htmlEscape(project.title)}" title="Repository link not added yet">GitHub profile <span class="external-arrow" aria-hidden="true">↗</span></a>`;
-  const liveAction = project.liveUrl
-    ? `<a class="project-link" href="${htmlEscape(project.liveUrl)}" target="_blank" rel="noopener noreferrer">Live project <span class="external-arrow" aria-hidden="true">↗</span></a>`
-    : "";
 
   return `
     <article class="project-card">
-      <div>
+      <div class="project-thumbnail project-thumbnail-${htmlEscape(project.thumbnail)}" aria-hidden="true">
+        <div class="thumbnail-browser">
+          <div class="thumbnail-bar"><span></span><span></span><span></span><small>${htmlEscape(project.title)}</small></div>
+          ${project.thumbnail === "ecommerce" ? `
+            <div class="thumbnail-store">
+              <div class="thumbnail-store-nav"><b>FORM &amp; FIELD</b><span>NEW ARRIVALS　 OBJECTS　 JOURNAL</span><i>⌕　 BAG (0)</i></div>
+              <div class="thumbnail-store-hero">
+                <div><small>MADE FOR EVERYDAY</small><strong>Find your<br />new favorite.</strong><i>EXPLORE THE COLLECTION　 ↗</i></div>
+                <div class="thumbnail-product"><span class="product-sun"></span><span class="product-vase"></span><span class="product-label">CERAMIC / 01</span></div>
+              </div>
+            </div>
+          ` : `
+            <div class="thumbnail-portfolio">
+              <div class="thumbnail-portfolio-nav"><b>AA<span>.</span></b><span>ABOUT　 WORK　 CONTACT</span></div>
+              <div class="thumbnail-portfolio-hero">
+                <div><small>FULL STACK DEVELOPER</small><strong>Building for<br /><em>what’s next.</em></strong><i>VIEW SELECTED WORK　 ↗</i></div>
+                <div class="thumbnail-avatar"><span>A</span><i></i></div>
+              </div>
+              <div class="thumbnail-project-tiles"><span></span><span></span><span></span></div>
+            </div>
+          `}
+        </div>
+      </div>
+      <div class="project-content">
         <div class="project-topline">
           <span class="project-category">${htmlEscape(project.category)}</span>
           <span class="project-status${statusClass}">${htmlEscape(project.status)}</span>
         </div>
         <h3>${htmlEscape(project.title)}</h3>
         <p class="project-description">${htmlEscape(project.description)}</p>
+        <ul class="project-features">${project.features.map((feature) => `<li>${htmlEscape(feature)}</li>`).join("")}</ul>
         <div class="project-tech">${project.technologies.map((technology) => `<span>${htmlEscape(technology)}</span>`).join("")}</div>
       </div>
-      <div class="project-actions">${repositoryAction}${liveAction}</div>
+      <div class="project-actions">
+        <a class="project-link project-link-live" href="${htmlEscape(project.liveUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Live Demo: ${htmlEscape(project.title)}">Live Demo <span class="external-arrow" aria-hidden="true">↗</span></a>
+        <a class="project-link" href="${htmlEscape(project.repoUrl)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository: ${htmlEscape(project.title)}">GitHub <span class="external-arrow" aria-hidden="true">↗</span></a>
+      </div>
     </article>
   `;
 }
@@ -112,6 +156,7 @@ function renderProjects() {
       project.status,
       project.category,
       project.description,
+      ...project.features,
       ...project.technologies,
     ].join(" ").toLowerCase();
     return matchesCategory && searchableText.includes(query);
