@@ -134,6 +134,8 @@ export const projects = [
     category: 'React Frontend',
     status: 'Live Project',
     preview: 'ecommerce',
+    previewImage: '/images/ecommerce-preview.webp',
+    previewAlt: 'Screenshot of NOVA e-commerce website built with React.js showing hero banner and product navigation',
     description:
       'A React-based e-commerce frontend application built to practice component-driven UI development, structured page layouts, and live deployment.',
     purpose:
@@ -156,7 +158,7 @@ export const projects = [
     number: '02',
     title: 'Personal Developer Portfolio',
     category: 'Portfolio',
-    status: 'Live + Upgraded',
+    status: 'Live Project',
     preview: 'portfolio',
     description:
       'A responsive personal developer portfolio designed to present frontend skills, real projects, academic background, and contact channels clearly to recruiters.',
@@ -169,11 +171,10 @@ export const projects = [
       'Dedicated skills, journey, resume preview, and contact sections',
     ],
     implementation:
-      'Initially built and published with HTML5, CSS3, and JavaScript (live on GitHub Pages); this repository contains the upgraded React, Vite, and Tailwind CSS version.',
+      'Originally built with HTML5, CSS3, and JavaScript, then upgraded into a modular React, Vite, and Tailwind CSS application and deployed live on Vercel.',
     technologies: ['React.js', 'Vite', 'Tailwind CSS', 'HTML5', 'CSS3', 'JavaScript'],
-    deploymentNote:
-      'Live Demo currently links to the published HTML/CSS/JS version on GitHub Pages while this React upgrade is prepared for deployment.',
-    liveUrl: 'https://ashutosh2005-code.github.io/ashutosh-portfolio/#projects',
+    deploymentNote: null,
+    liveUrl: 'https://ashutosh-portfolio-bice-iota.vercel.app/',
     repoUrl: 'https://github.com/Ashutosh2005-code/ashutosh-portfolio',
   },
 ];

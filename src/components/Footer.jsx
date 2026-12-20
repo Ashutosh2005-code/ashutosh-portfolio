@@ -76,12 +76,12 @@ export default function Footer() {
             <p className="text-xs text-[#9398af]">
               © {new Date().getFullYear()} {profile.name}. All rights reserved.
             </p>
-            <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2">
+            <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-2 gap-y-1 sm:gap-x-5">
               {navLinks.slice(1).map((link) => (
                 <a
                   key={link.id}
                   href={`#${link.id}`}
-                  className="text-xs text-[#a2a7bd] transition-colors hover:text-white"
+                  className="inline-flex min-h-[44px] items-center rounded-lg px-2 text-xs text-[#a2a7bd] transition-colors hover:text-white sm:min-h-0 sm:px-0 sm:py-1"
                 >
                   {link.label}
                 </a>

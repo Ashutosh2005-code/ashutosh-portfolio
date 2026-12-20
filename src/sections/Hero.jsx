@@ -55,9 +55,16 @@ export default function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.18 }}
-            className="mb-3 font-mono text-xs tracking-[0.14em] text-cyan-300/95 uppercase sm:text-sm"
+            className="mb-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs tracking-[0.14em] text-cyan-300/95 uppercase sm:text-sm"
           >
-            {profile.positioning}
+            {profile.positioning.split('|').map((segment, idx, arr) => (
+              <span key={segment.trim()} className="inline-flex items-center gap-2.5 whitespace-nowrap">
+                <span>{segment.trim()}</span>
+                {idx < arr.length - 1 ? (
+                  <span className="hidden text-white/30 sm:inline" aria-hidden="true">|</span>
+                ) : null}
+              </span>
+            ))}
           </motion.p>
 
           <motion.h1

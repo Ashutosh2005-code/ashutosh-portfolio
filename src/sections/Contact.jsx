@@ -127,7 +127,7 @@ export default function Contact({ onNotify }) {
                 </p>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="mt-1.5 block font-display text-xl font-bold break-all text-white transition-colors hover:text-cyan-300 sm:text-2xl"
+                  className="mt-1 inline-flex min-h-[44px] items-center font-display text-xl font-bold break-all text-white transition-colors hover:text-cyan-300 sm:min-h-0 sm:text-2xl"
                 >
                   {profile.email}
                 </a>
@@ -230,7 +230,7 @@ export default function Contact({ onNotify }) {
                 Send a message
               </h3>
               <p className="mt-2 text-sm text-[#a1a6bc]">
-                No third-party form backend is configured yet — submitting validates your note and opens your default email app pre-filled to{' '}
+                Submitting validates your message and opens your default email app pre-filled to{' '}
                 <span className="font-mono text-xs text-cyan-200">{profile.email}</span>.
               </p>
 
@@ -245,7 +245,7 @@ export default function Contact({ onNotify }) {
                     onChange={handleChange('name')}
                     placeholder="Alex Sharma"
                     aria-invalid={Boolean(errors.name)}
-                    className={`min-h-[46px] w-full rounded-xl border bg-white/[0.04] px-4 text-base text-white placeholder-[#7f859c] transition-colors sm:text-sm ${
+                    className={`min-h-[46px] w-full rounded-xl border bg-white/[0.04] px-4 text-base text-white placeholder-[#949bb3] transition-colors sm:text-sm ${
                       errors.name ? 'border-rose-400/70' : 'border-white/12 focus:border-cyan-400/60'
                     }`}
                   />
@@ -264,7 +264,7 @@ export default function Contact({ onNotify }) {
                     onChange={handleChange('email')}
                     placeholder="alex@example.com"
                     aria-invalid={Boolean(errors.email)}
-                    className={`min-h-[46px] w-full rounded-xl border bg-white/[0.04] px-4 text-base text-white placeholder-[#7f859c] transition-colors sm:text-sm ${
+                    className={`min-h-[46px] w-full rounded-xl border bg-white/[0.04] px-4 text-base text-white placeholder-[#949bb3] transition-colors sm:text-sm ${
                       errors.email ? 'border-rose-400/70' : 'border-white/12 focus:border-cyan-400/60'
                     }`}
                   />
@@ -283,7 +283,7 @@ export default function Contact({ onNotify }) {
                   value={form.subject}
                   onChange={handleChange('subject')}
                   placeholder="Internship opportunity / Project collaboration"
-                  className="min-h-[46px] w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 text-base text-white placeholder-[#7f859c] transition-colors focus:border-cyan-400/60 sm:text-sm"
+                  className="min-h-[46px] w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 text-base text-white placeholder-[#949bb3] transition-colors focus:border-cyan-400/60 sm:text-sm"
                 />
               </label>
 
@@ -297,7 +297,7 @@ export default function Contact({ onNotify }) {
                   onChange={handleChange('message')}
                   placeholder="Tell me about the role, project, or idea you'd like to discuss..."
                   aria-invalid={Boolean(errors.message)}
-                  className={`w-full resize-none rounded-xl border bg-white/[0.04] p-4 text-base text-white placeholder-[#7f859c] transition-colors sm:text-sm ${
+                  className={`w-full resize-none rounded-xl border bg-white/[0.04] p-4 text-base text-white placeholder-[#949bb3] transition-colors sm:text-sm ${
                     errors.message
                       ? 'border-rose-400/70'
                       : 'border-white/12 focus:border-cyan-400/60'

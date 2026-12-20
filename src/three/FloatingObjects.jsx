@@ -81,10 +81,10 @@ export default function FloatingObjects() {
 
   const satellites = useMemo(
     () => [
-      { pos: [2.35, 1.05, 0.45], scale: 0.22, color: '#22d3ee', speed: 2.1 },
-      { pos: [-2.25, -0.8, 0.7], scale: 0.18, color: '#a78bfa', speed: 1.7 },
-      { pos: [1.55, -1.75, -0.5], scale: 0.15, color: '#60a5fa', speed: 2.4 },
-      { pos: [-1.45, 1.65, -0.6], scale: 0.14, color: '#67e8f9', speed: 1.9 },
+      { id: 'sat-cyan', pos: [2.35, 1.05, 0.45], scale: 0.22, color: '#22d3ee', speed: 2.1 },
+      { id: 'sat-violet', pos: [-2.25, -0.8, 0.7], scale: 0.18, color: '#a78bfa', speed: 1.7 },
+      { id: 'sat-blue', pos: [1.55, -1.75, -0.5], scale: 0.15, color: '#60a5fa', speed: 2.4 },
+      { id: 'sat-sky', pos: [-1.45, 1.65, -0.6], scale: 0.14, color: '#67e8f9', speed: 1.9 },
     ],
     []
   );
@@ -118,8 +118,9 @@ export default function FloatingObjects() {
     }
 
     if (innerRingRef.current) {
-      innerRingRef.current.rotation.z -= dt * 0.24;
-      innerRingRef.current.rotation.y += dt * 0.14;
+      innerRingRef.current.rotation.z -= dt * 0.2;
+      innerRingRef.current.rotation.x = 1.05 + Math.cos(state.clock.elapsedTime * 0.3) * 0.12;
+      innerRingRef.current.rotation.y = -0.45 + Math.sin(state.clock.elapsedTime * 0.22) * 0.14;
     }
   });
 
@@ -165,23 +166,23 @@ export default function FloatingObjects() {
       </mesh>
 
       {/* Secondary cyan orbital ring */}
-      <mesh ref={innerRingRef} rotation={[0.55, 0.9, 0.4]}>
-        <torusGeometry args={[1.92, 0.014, 16, 110]} />
+      <mesh ref={innerRingRef} rotation={[1.05, -0.45, 0.25]}>
+        <torusGeometry args={[1.92, 0.018, 16, 110]} />
         <meshStandardMaterial
           color="#22d3ee"
           emissive="#22d3ee"
-          emissiveIntensity={0.9}
+          emissiveIntensity={0.95}
           roughness={0.2}
           metalness={0.85}
           transparent
-          opacity={0.8}
+          opacity={0.85}
         />
       </mesh>
 
       {/* Floating geometric satellite nodes */}
-      {satellites.map((node, index) => (
+      {satellites.map((node) => (
         <Float
-          key={index}
+          key={node.id}
           speed={node.speed}
           rotationIntensity={1.4}
           floatIntensity={0.9}

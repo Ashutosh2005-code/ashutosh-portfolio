@@ -10,8 +10,10 @@ export class CanvasErrorBoundary extends Component {
     return { hasError: true };
   }
 
-  componentDidCatch() {
-    // Graceful fallback rendered automatically
+  componentDidCatch(error) {
+    if (import.meta.env.DEV) {
+      console.warn('3D Hero fallback activated:', error);
+    }
   }
 
   render() {

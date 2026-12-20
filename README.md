@@ -5,10 +5,9 @@ Personal developer portfolio positioning **Ashutosh Acharya** as a **React Devel
 ## Repository
 
 - **GitHub:** [github.com/Ashutosh2005-code/ashutosh-portfolio](https://github.com/Ashutosh2005-code/ashutosh-portfolio)
-- **Previous Static Deployment (GitHub Pages):** [ashutosh2005-code.github.io/ashutosh-portfolio](https://ashutosh2005-code.github.io/ashutosh-portfolio/#projects)
-- **Vercel URL (from earlier README):** [ashutosh-portfolio-bice-iota.vercel.app](https://ashutosh-portfolio-bice-iota.vercel.app/)
+- **Live Website (Vercel):** [ashutosh-portfolio-bice-iota.vercel.app](https://ashutosh-portfolio-bice-iota.vercel.app/)
 
-> **Deployment Note:** This `main` branch now contains the upgraded React + Vite + Tailwind CSS application. Make sure your hosting provider (Vercel or GitHub Pages via Vite Actions) builds with `npm run build` and serves the `dist/` directory.
+> **Deployment Note:** This `main` branch contains the upgraded React + Vite + Tailwind CSS application, deployed live on Vercel (`npm run build`, output directory: `dist/`).
 
 ## Overview
 

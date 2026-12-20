@@ -26,8 +26,8 @@ export default function HeroFallback({ compact = false }) {
         <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-violet-500/80 via-blue-500/60 to-cyan-400/80 shadow-[0_0_32px_rgba(34,211,238,0.45)]" />
       </div>
 
-      {/* Subtle corner code coordinates */}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-[#0b0b14]/80 px-3 py-1 font-mono text-xs text-[#9ea3ba] backdrop-blur-md">
+      {/* Subtle label pill */}
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/10 bg-[#0b0b14]/80 px-3.5 py-1.5 font-mono text-xs text-[#9ea3ba] backdrop-blur-md">
         React · Frontend · Responsive UI
       </div>
     </div>

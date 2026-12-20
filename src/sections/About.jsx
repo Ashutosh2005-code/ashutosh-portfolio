@@ -34,8 +34,8 @@ export default function About() {
             className="space-y-6"
           >
             <div className="space-y-5 text-base leading-[1.8] text-[#b4b8cc] sm:text-[17px]">
-              {profile.aboutParagraphs.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
+              {profile.aboutParagraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 28)}>{paragraph}</p>
               ))}
             </div>
 

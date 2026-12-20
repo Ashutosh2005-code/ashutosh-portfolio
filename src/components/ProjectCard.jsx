@@ -4,47 +4,24 @@ import { GithubIcon } from './SocialIcons';
 import { useState } from 'react';
 
 function ProjectPreview({ project }) {
-  if (project.preview === 'ecommerce') {
+  if (project.previewImage) {
     return (
-      <div className="flex h-full flex-col bg-[#eeece5] px-5 pt-2.5 text-[#22241d]">
-        <div className="flex items-center justify-between border-b border-black/10 pb-2 text-[9px] tracking-[0.1em]">
-          <span className="font-display font-bold tracking-[0.14em]">FORM &amp; FIELD</span>
-          <span className="hidden font-mono text-[8px] text-[#55574d] sm:inline">
-            NEW · OBJECTS · JOURNAL
-          </span>
-          <span className="font-mono text-[8px] text-[#45473e]">BAG (0)</span>
-        </div>
-        <div className="grid flex-1 grid-cols-[1.15fr_0.85fr] items-center gap-4 py-3">
-          <div>
-            <p className="font-mono text-[8px] tracking-[0.16em] text-[#66685e]">
-              MADE FOR EVERYDAY
-            </p>
-            <p className="mt-1.5 font-display text-xl leading-[1.02] font-bold tracking-[-0.04em] sm:text-2xl">
-              Find your
-              <br />
-              new favorite.
-            </p>
-            <span className="mt-3 inline-flex items-center gap-1 border-b border-[#34362f] pb-0.5 font-mono text-[8px] tracking-[0.08em] text-[#34362f]">
-              EXPLORE COLLECTION ↗
-            </span>
-          </div>
-          <div className="relative flex h-full min-h-[112px] items-end justify-center overflow-hidden rounded-lg bg-gradient-to-br from-[#d9cab2] to-[#baa588] p-2">
-            <span className="absolute top-3 right-3 h-8 w-8 rounded-full bg-[#d69f69] opacity-90" />
-            <span className="relative mb-3 h-14 w-9 rounded-[42%_42%_48%_48%] bg-gradient-to-r from-[#676157] via-[#a79c87] to-[#5e5950] shadow-md">
-              <span className="absolute -top-2 left-1/2 h-3 w-3.5 -translate-x-1/2 rounded-t bg-[#7d7466]" />
-            </span>
-            <span className="absolute bottom-2 left-2.5 font-mono text-[7px] tracking-[0.12em] text-white/90">
-              CERAMIC / 01
-            </span>
-          </div>
-        </div>
-      </div>
+      <img
+        src={project.previewImage}
+        alt={project.previewAlt || `${project.title} preview screenshot`}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover object-top"
+      />
     );
   }
 
   if (project.preview === 'portfolio') {
     return (
-      <div className="flex h-full flex-col bg-gradient-to-br from-[#090a16] via-[#101228] to-[#0a1324] px-5 pt-2.5 text-white">
+      <div
+        className="flex h-full flex-col bg-gradient-to-br from-[#090a16] via-[#101228] to-[#0a1324] px-5 pt-2.5 text-white"
+        aria-hidden="true"
+      >
         <div className="flex items-center justify-between border-b border-white/10 pb-2 text-[9px]">
           <span className="font-mono font-semibold text-white">
             AA<span className="text-cyan-300">.</span>
@@ -134,7 +111,7 @@ export default function ProjectCard({ project, index }) {
       <div className="relative h-56 overflow-hidden border-b border-white/[0.08] bg-[#0a0b15] px-4 pt-4 sm:h-60 sm:px-5 sm:pt-5">
         <div className="ambient-orb-violet pointer-events-none absolute -top-12 right-0 h-40 w-40 opacity-60" />
         <div className="relative flex h-full flex-col overflow-hidden rounded-t-xl border border-b-0 border-white/15 bg-[#121320] shadow-[0_18px_40px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out group-hover:translate-y-0 group-hover:scale-[1.015] translate-y-1.5">
-          <div className="flex h-7 shrink-0 items-center justify-between border-b border-white/[0.08] bg-[#18192a] px-3">
+          <div className="flex h-7 shrink-0 items-center justify-between border-b border-white/[0.08] bg-[#18192a] px-3" aria-hidden="true">
             <div className="flex items-center gap-1.5" aria-hidden="true">
               <span className="h-2 w-2 rounded-full bg-rose-400/80" />
               <span className="h-2 w-2 rounded-full bg-amber-300/80" />
@@ -200,7 +177,7 @@ export default function ProjectCard({ project, index }) {
         ) : null}
 
         {project.deploymentNote ? (
-          <p className="mt-2.5 font-mono text-[11px] leading-relaxed text-[#9ea3ba]">
+          <p className="mt-2.5 font-mono text-xs leading-relaxed text-[#9ea3ba]">
             Note: {project.deploymentNote}
           </p>
         ) : null}

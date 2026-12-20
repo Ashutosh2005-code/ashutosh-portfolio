@@ -60,9 +60,9 @@ Summary of content refinements made directly inside `E:\React projects\protfolio
   - **Claims verified strictly against `resume.pdf` & existing portfolio:** React.js component-based architecture, reusable UI elements, structured page layouts, user-facing interface, debugging, usability work, and live Vercel deployment.
   - **No unverified claims added:** Did not invent cart, checkout, authentication, payment, search, filtering, or backend features.
 - **Project 2 — Personal Developer Portfolio**
-  - Live URL verified: `https://ashutosh2005-code.github.io/ashutosh-portfolio/#projects`
+  - Live URL (canonical Vercel deployment): `https://ashutosh-portfolio-bice-iota.vercel.app/`
   - Repo URL verified: `https://github.com/Ashutosh2005-code/ashutosh-portfolio`
-  - **Honest deployment status added:** Explicitly notes that the GitHub Pages link points to the published HTML/CSS/JS version while this repository holds the upgraded React + Vite + Tailwind CSS version.
+  - **Deployment status updated:** Upgraded React + Vite + Tailwind CSS portfolio is now live on Vercel, replacing the previous static GitHub Pages URL.
   - Updated mini browser preview caption from `"THE DIGITAL PLAYGROUND"` / `"REACT · THREE.JS"` to `"ASHUTOSH ACHARYA"` / `"REACT · VITE · TAILWIND"`.
 
 ### Experience & Activities (`src/sections/Experience.jsx` + `src/data/portfolioData.js`)
@@ -105,7 +105,7 @@ Please confirm these details so we can tighten the portfolio (and resume) furthe
    - Do you want **`Node.js` / `Express.js`** added back under Backend Fundamentals (they were in the old website, not `resume.pdf`)?
    - Do you want **`Scikit-learn`, `YOLOv8`, `OCR`, `Google Colab`** added back as a secondary AI/ML coursework row?
 3. **Android IoT Club dates & resume sync:** Your resume PDF currently omits the **Technical Co-Lead — Android IoT Club** role. Please confirm exact start/end dates (e.g., `2025 – Present`) if you want them shown on the portfolio, and consider adding the role to `resume.pdf`.
-4. **Canonical portfolio Live Demo URL:** `README.md` lists Vercel (`https://ashutosh-portfolio-bice-iota.vercel.app/`), while the project card links to GitHub Pages (`https://ashutosh2005-code.github.io/ashutosh-portfolio/#projects`). Confirm which URL should be canonical once you deploy this React upgrade.
+4. **Canonical portfolio Live Demo URL (Resolved):** Updated across `src/data/portfolioData.js`, `index.html` (`canonical` & `og:url`), and `README.md` to `https://ashutosh-portfolio-bice-iota.vercel.app/`.
 5. **Additional React/Frontend projects:** Only 2 projects exist in your current portfolio and `resume.pdf`. If you have a 3rd React/JS project repo worth showcasing, share the GitHub link and live demo URL.
 6. **Public phone number:** Confirm whether you want your phone number kept off the website (recommended) or displayed in Contact.
 7. **Location precision:** Currently displays `Gunupur, Odisha` under Education/Club (from `resume.pdf`) and does not display `Rayagada` publicly. Confirm your preference.

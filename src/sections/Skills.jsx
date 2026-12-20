@@ -63,7 +63,7 @@ export default function Skills() {
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 whileHover={{ y: -4 }}
-                className={`glass-panel flex flex-col justify-between rounded-3xl p-6 transition-all duration-300 sm:p-7 ${style.glow}`}
+                className={`glass-panel flex flex-col rounded-3xl p-6 transition-all duration-300 sm:p-7 ${style.glow}`}
               >
                 <div>
                   <div className="flex items-center gap-3.5">
@@ -81,7 +81,7 @@ export default function Skills() {
                   </p>
                 </div>
 
-                <div className="mt-6 space-y-3">
+                <div className="mt-6 flex flex-1 flex-col gap-3">
                   <div className="flex flex-wrap gap-2.5">
                     {category.coreItems.map((skill) => (
                       <span
@@ -93,8 +93,8 @@ export default function Skills() {
                     ))}
                   </div>
                   {category.projectItems?.length > 0 ? (
-                    <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-3">
-                      <span className="font-mono text-[11px] tracking-[0.08em] text-[#9398af] uppercase">
+                    <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-3">
+                      <span className="font-mono text-xs tracking-[0.06em] text-[#9398af] uppercase">
                         Project tooling:
                       </span>
                       {category.projectItems.map((skill) => (
